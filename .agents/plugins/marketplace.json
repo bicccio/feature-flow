@@ -1,0 +1,20 @@
+{
+  "name": "bicccio-local",
+  "interface": {
+    "displayName": "Plugin personali di bicccio"
+  },
+  "plugins": [
+    {
+      "name": "feature-flow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/feature-flow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "feature-flow",
+  "version": "0.1.0",
+  "description": "Specifica, piano e implementazione coordinata con skill indipendenti.",
+  "author": {
+    "name": "bicccio"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Feature Flow",
+        "shortDescription": "Dalla specifica agli item verificati",
+        "developerName": "bicccio",
+        "category": "Productivity",
+        "capabilities": ["Instructions"],
+        "defaultPrompt": [
+          "Usa $feature-flow:workflow per preparare il piano dalla specifica indicata.",
+          "Usa $feature-flow:workflow e orchestrator per eseguire gli item indicati nel piano."
+        ]
+      }
+    }
+  }
+}
