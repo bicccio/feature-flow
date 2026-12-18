@@ -47,7 +47,7 @@ Il plugin usa il manifest portabile `plugins/feature-flow/plugin.json` e il cata
 Dal client Codex locale:
 
 ```sh
-codex plugin marketplace add git@github-bicccio:bicccio/feature-flow.git --ref main
+codex plugin marketplace add git@github-bicccio:bicccio/feature-workflow.git --ref main
 codex plugin add feature-flow@bicccio-local
 ```
 
