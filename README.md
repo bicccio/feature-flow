@@ -1,66 +1,68 @@
 # Feature Flow
 
-Plugin personale per collegare una specifica fornita dall’utente, un piano persistente e l’esecuzione coordinata degli item. Contiene quattro skill: `workflow`, `feature-workplan`, `feature-orchestrator` e `model-delegation`.
+A personal plugin connecting a user-provided specification, a persistent workplan, and coordinated execution of selected items. It contains four skills: `workflow`, `feature-workplan`, `feature-orchestrator`, and `model-delegation`.
 
 ## Workflow
 
-1. Indica la specifica da usare.
-2. Chiedi al workflow di trasformarla in un workplan. Il piano collega la specifica e i requisiti pertinenti agli item.
-3. Chiedi esplicitamente l’esecuzione con orchestrator per gli item scelti. In questa fase si attiva anche model-delegation, senza un secondo comando.
-4. Il principale aggiorna il piano con esito, blocchi e ripresa.
+1. Identify the specification to use.
+2. Ask the workflow to turn it into a workplan. The plan links the specification and the requirements relevant to each item.
+3. Explicitly request orchestrator for the selected items. This phase also activates model-delegation, without a second command.
+4. The main agent updates the plan with outcomes, blockers, and the resume point.
 
-Entrare nel workflow o approvare il piano non avvia orchestrator. La disattivazione esplicita della delega prevale sull’attivazione congiunta. Le autorizzazioni del repository per Git e azioni esterne restano applicabili.
+Entering the workflow or approving the plan does not start orchestrator. Explicitly disabling delegation takes precedence over joint activation. Repository permissions for Git and external actions remain applicable.
 
 ```text
-$feature-flow:workflow prepara il piano dalla specifica docs/specs/notifiche.md
+$feature-flow:workflow prepare a plan from docs/specs/notifications.md
 ```
 
-Nella stessa conversazione:
+In the same conversation:
 
 ```text
-Usa orchestrator per WP-02 e WP-03 del piano .agent-workplans/notifiche.md
+Use orchestrator for WP-02 and WP-03 in .agent-workplans/notifications.md
 ```
 
-Per riprendere in una nuova conversazione:
+To resume in a new conversation:
 
 ```text
-$feature-flow:workflow usa orchestrator per WP-02 del piano .agent-workplans/notifiche.md
+$feature-flow:workflow use orchestrator for WP-02 in .agent-workplans/notifications.md
 ```
 
-## Skill singole
+## Individual skills
 
-Le skill operative non dipendono dalla skill workflow e si possono invocare direttamente:
+The operational skills do not depend on the workflow skill and can be invoked directly:
 
 ```text
-$feature-flow:feature-workplan aggiorna il piano X
-$feature-flow:feature-orchestrator implementa la specifica X
+$feature-flow:feature-workplan update plan X
+$feature-flow:feature-orchestrator implement specification X
 $feature-flow:model-delegation
 $feature-flow:model-delegation report
 ```
 
-Fuori dal workflow, invocare una skill operativa non attiva le altre. Le tre skill operative sono incluse senza modifiche alle istruzioni e alle policy originali. Soltanto la nuova skill workflow aggiunge le regole di composizione e ha `allow_implicit_invocation: false`.
+Outside the workflow, invoking an operational skill does not activate the others. Composition rules belong to the workflow skill. The operational skills retain their own behavior and invocation policies. The workflow entry point has `allow_implicit_invocation: false`.
 
-## Pacchetto e installazione
+## Package and installation
 
-Il plugin usa il manifest portabile `plugins/feature-flow/plugin.json` e il catalogo `.agents/plugins/marketplace.json`. Non richiede MCP, hook o una configurazione globale del workflow.
+The plugin uses the portable manifest `plugins/feature-flow/plugin.json` and the catalog `.agents/plugins/marketplace.json`. It requires no MCP server, hooks, or global workflow instructions.
 
-Dal client Codex locale:
+From a local Codex client:
 
 ```sh
 codex plugin marketplace add git@github-bicccio:bicccio/feature-flow.git --ref main
 codex plugin add feature-flow@bicccio-local
 ```
 
-Il repository GitHub è privato: serve un accesso SSH personale autorizzato. Su questa macchina l’alias `github-bicccio` seleziona la chiave di `bicccio`; su altre macchine usa un alias equivalente o l’URL SSH appropriato. `bicccio-local` è il nome del catalogo, anche quando viene scaricato da GitHub.
+The GitHub repository is private and requires authorized personal SSH access. On this machine, the `github-bicccio` alias selects `bicccio`'s key; on other machines, use an equivalent alias or the appropriate SSH URL. `bicccio-local` is the catalog name even when it is fetched from GitHub.
 
-Per lo sviluppo puoi registrare invece il checkout locale eseguendo `codex plugin marketplace add .` dalla radice del repository. Il percorso `./plugins/feature-flow` nel catalogo individua il pacchetto all’interno del repository scaricato.
+For development, register the local checkout instead by running `codex plugin marketplace add .` from the repository root. The catalog path `./plugins/feature-flow` identifies the package inside the downloaded repository.
 
-Le tre skill operative si installano tramite il plugin. Dopo aver verificato l’identità dei file, le precedenti copie autonome sono state rimosse e le relative voci di disabilitazione eliminate dalla configurazione. Non installarle nuovamente nelle directory delle skill personali. Restano richiamabili singolarmente con i comandi qualificati mostrati sopra. Riavvia il client dopo la migrazione.
+The three operational skills are installed through the plugin. Their former standalone copies were removed after verifying file equality, and their disable entries were removed from the configuration. Do not install them again in personal skill directories. They remain individually callable using the qualified commands above. Restart the client after migration.
 
-Il sorgente mantenuto è `plugins/feature-flow/` in questa directory; è l’unico punto in cui aggiornare queste skill. Dopo commit e push, aggiorna il catalogo con `codex plugin marketplace upgrade bicccio-local` e reinstalla il plugin tramite il client. La cache è la copia installata gestita da Codex.
+The maintained source is `plugins/feature-flow/` in this directory; update these skills there. After committing and pushing, refresh the catalog with `codex plugin marketplace upgrade bicccio-local` and reinstall the plugin through the client. Codex manages the installed cache.
 
-## Verifica della prima installazione
+## Initial installation verification
 
-Il 18 dicembre 2026 la CLI Codex ha installato e riconosciuto Feature Flow 0.1.0 come abilitato. Le quattro skill superano la validazione del formato; il confronto ricorsivo delle tre skill operative installate con le cartelle originali prima della loro rimozione non mostra differenze. La prova di installazione è stata eseguita prima con un profilo temporaneo isolato, poi nel profilo personale. `publish-pr-and-monitor-qa` resta disabilitata. Non sono state eseguite implementazioni o deleghe reali come test.
+On December 18, 2026, the Codex CLI installed and recognized Feature Flow 0.1.0 as enabled. All four skills passed format validation; recursive comparison with the former standalone directories found no differences before removal. Installation was tested with an isolated temporary profile, then with the personal profile. `publish-pr-and-monitor-qa` remained disabled. No real implementation or delegation assignments were executed as tests.
 
-`model-delegation/scripts/usage.py` conserva il report locale della skill originale: legge i log Codex solo quando chiedi il report e non invia dati in rete. Il pacchetto non contiene una licenza globale; la licenza MIT originale di feature-workplan è conservata nella sua directory.
+Version 0.1.1 translates the documentation, workflow, operational skills, and metadata into English. Existing command aliases and historical delegation report markers remain supported.
+
+`model-delegation/scripts/usage.py` retains the original local usage report: it reads Codex logs only when the report is requested and sends no data over the network. The package has no global license; the original MIT license for feature-workplan is retained in its directory.

@@ -76,8 +76,8 @@ def read_turns(codex_dir, thread_id, root_ids=None):
                 turn.duration_ms = payload.get("duration_ms")
                 message = payload.get("last_agent_message") or ""
                 turn.notes = [
-                    line.removeprefix("**Delega** ") for line in message.splitlines()
-                    if line.startswith("**Delega** ")
+                    line.split(" ", 1)[1] for line in message.splitlines()
+                    if line.startswith(("**Delegation** ", "**Delega** "))
                 ]
     return turns
 

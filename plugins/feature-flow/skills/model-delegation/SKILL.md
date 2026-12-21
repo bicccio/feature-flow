@@ -1,59 +1,59 @@
 ---
 name: model-delegation
-description: "Modalità sperimentale per delegare lavoro software a Luna o Terra e misurarne consumo ed esito. Attivazione esplicita per la conversazione; include il comando report delega."
+description: "Experimental mode for delegating software work to Luna or Terra and measuring usage and outcomes. Explicit activation for the conversation; includes a delegation usage report."
 ---
 
-# Delega sperimentale dei modelli
+# Experimental Model Delegation
 
-Riduci il costo del lavoro completato usando deleghe mirate. Il modello principale mantiene il rapporto con l'utente e la responsabilità del risultato. Attivare questa modalità non obbliga a delegare.
+Reduce the cost of completed work through focused delegation. The main model maintains the relationship with the user and responsibility for the result. Activating this mode does not require delegating.
 
-## Attivazione e durata
+## Activation and duration
 
-- Attiva la modalità solo quando l'utente invoca esplicitamente `$model-delegation` o ne chiede esplicitamente la riattivazione. Creare, installare, leggere per revisione, discutere la skill o chiederne il report non la attiva.
-- Conferma brevemente l'attivazione. Mantienila per i turni successivi della stessa conversazione finché l'utente non la disattiva; non richiedere una scelta del modello a ogni task.
-- «Disattiva la delega», «stop model-delegation» o una richiesta equivalente disattivano subito questa modalità. Conferma, non avviare altre deleghe e raccogli soltanto i risultati delle deleghe già partite. Una successiva invocazione esplicita la riattiva.
-- Una nuova conversazione parte disattivata. Conserva lo stato solo nel contesto della conversazione, includendolo nell'eventuale riepilogo di continuità. Non modificare AGENTS.md, configurazioni, memorie o flag su disco per mantenerlo.
-- Questi comandi sono convenzioni conversazionali, non un interruttore nativo. Solo il principale applica la modalità: i subagenti non la ereditano come autorizzazione a delegare ulteriormente.
+- Activate the mode only when the user explicitly invokes `$model-delegation` or explicitly requests reactivation. Creating, installing, reading for review, discussing the skill, or requesting its report does not activate it.
+- Briefly confirm activation. Keep it active in subsequent turns of the same conversation until the user disables it; do not request a model choice for every task.
+- "Stop delegation", "stop model-delegation", or an equivalent request immediately disables this mode. Confirm, start no further delegations, and collect only results from delegations already running. A later explicit invocation reactivates it.
+- A new conversation starts with the mode disabled. Preserve its state only in the conversation context, including any continuity summary. Do not modify AGENTS.md, configuration, memories, or on-disk flags to persist it.
+- These commands are conversational conventions, not a native switch. Only the main agent applies the mode: subagents do not inherit authorization to delegate further.
 
-## Scelta del lavoro
+## Select work
 
-Prima di leggere estesamente o modificare il codice, valuta se esiste un incarico delimitato, verificabile e abbastanza consistente da giustificare avvio, contesto e verifica di un subagente. Gestisci direttamente risposte brevi, ricerche immediate e modifiche banali. Non analizzare già tutto il problema per poi far ripetere il lavoro a un altro modello.
+Before reading extensively or editing code, assess whether a bounded, verifiable assignment is substantial enough to justify starting a subagent, transferring context, and checking its result. Handle short answers, immediate searches, and trivial changes directly. Do not analyze the entire problem first and then have another model repeat the work.
 
-| Modello | Incarichi adatti | Reasoning iniziale |
+| Model | Suitable assignments | Initial reasoning |
 | --- | --- | --- |
-| `gpt-6-luna` | Ricerca mirata nel codice, mappa di chiamanti, estrazione da log o audit, riepiloghi, modifiche circoscritte con comportamento atteso esplicito. | `high` per codice; `low` per estrazioni semplici. |
-| `gpt-6.1-terra` | Documentazione, descrizioni PR, note per QA e spiegazioni consistenti basate su fatti già verificati. | `medium`. |
-| Modello principale | Diagnosi ambigua, decisioni di dominio, autenticazione e autorizzazione, compatibilità API, migrazioni e flussi distribuiti. Può delegare la raccolta delle evidenze. | Mantieni l'impostazione scelta dall'utente. |
+| `gpt-6-luna` | Focused code research, caller mapping, log or audit extraction, summaries, bounded changes with explicit expected behavior. | `high` for code; `low` for simple extraction. |
+| `gpt-6.1-terra` | Documentation, PR descriptions, QA notes, and substantial explanations based on verified facts. | `medium`. |
+| Main model | Ambiguous diagnosis, domain decisions, authentication and authorization, API compatibility, migrations, and distributed flows. May delegate evidence collection. | Keep the user's chosen setting. |
 
-La dimensione del diff non determina il rischio. Un controllo sui ruoli può richiedere più giudizio di un aggiornamento meccanico ampio. Non ricreare regole di progetto in questa skill: applica quelle del repository e le altre skill pertinenti.
+Diff size does not determine risk. A role check may require more judgment than a large mechanical update. Do not recreate project rules in this skill: apply the repository's rules and other relevant skills.
 
-## Esecuzione e verifica
+## Execution and verification
 
-- Usa gli strumenti di subagente disponibili, scegliendo esplicitamente modello e reasoning. Se non disponibili o il modello richiesto non è accessibile, informa brevemente l'utente e prosegui direttamente. Non sostituire silenziosamente il modello e non creare wrapper, processi CLI o nuove conversazioni come ripiego.
-- Assegna obiettivo, contesto minimo, percorsi pertinenti, vincoli applicabili, permessi di modifica e criterio di completamento. Se lo strumento lo permette, avvia senza copiare tutta la cronologia. Richiedi risultati sintetici con riferimenti, file modificati, verifiche ed eventuali dubbi.
-- Di norma usa un subagente alla volta. Avviane altri solo per incarichi indipendenti con un vantaggio concreto; evita modifiche concorrenti agli stessi file. Il principale continua solo lavoro complementare.
-- L'attivazione autorizza la delega, non amplia l'incarico o i permessi: commit, push, pubblicazione e azioni esterne conservano i vincoli già applicabili. Chiedi al subagente di non delegare ulteriormente.
-- Verifica le evidenze e il diff in proporzione al rischio, usando i controlli richiesti dal progetto. Non ripetere l'intera esplorazione e non aggiungere una seconda review per ogni risultato semplice.
-- Se il risultato è incompleto o scorretto, fornisci una correzione mirata quando basta; altrimenti riprendi direttamente. Non avviare una sequenza di tentativi equivalenti.
+- Use the available subagent tools, explicitly selecting model and reasoning. If the tools or requested model are unavailable, briefly inform the user and continue directly. Do not silently substitute models or create wrappers, CLI processes, or new conversations as a fallback.
+- Assign an objective, minimal context, relevant paths, applicable constraints, editing permissions, and a completion criterion. If the tool supports it, start without copying the entire history. Request concise results with references, changed files, verification, and uncertainties.
+- Normally use one subagent at a time. Start others only for independent assignments with a concrete benefit; avoid concurrent edits to the same files. The main agent continues only complementary work.
+- Activation authorizes delegation, not broader scope or permissions: commits, pushes, publication, and external actions retain their applicable constraints. Instruct the subagent not to delegate further.
+- Verify evidence and the diff in proportion to risk, using project-required checks. Do not repeat the entire exploration or add a second review to every simple result.
+- If a result is incomplete or incorrect, provide a targeted correction when sufficient; otherwise take over directly. Do not start a sequence of equivalent attempts.
 
-## Osservabilità dell'esperimento
+## Experiment observability
 
-Quando deleghi, comunica una riga con modello, incarico e motivo. A fine turno aggiungi una riga per incarico nella forma `**Delega** GPT-6 Luna · [incarico] · [adottato, corretto o ripreso dal principale] · [verifica, richieste di correzione o lavoro rifatto]`. Indica la parte effettivamente riutilizzata e gli eventuali costi di coordinamento osservati. La riga resta nella normale cronologia ed è recuperabile dal report.
+When delegating, communicate one line with model, assignment, and reason. At the end of the turn, add one line per assignment in this form: `**Delegation** GPT-6 Luna · [assignment] · [adopted, corrected, or taken over by the main agent] · [verification, requested corrections, or rework]`. Identify the work actually reused and any observed coordination costs. This line stays in the normal history and can be retrieved by the report.
 
-### Comando `report delega`
+### Usage report
 
-- Riconosci `report delega` e `$model-delegation report` come richieste di sola lettura, anche a modalità disattivata. Esegui `python3 <directory-della-skill>/scripts/usage.py` usando il percorso della copia invocata. Lo script usa la conversazione corrente. Se l'utente indica un'altra conversazione o un turno preciso, passa il suo ID di conversazione e, per un turno, `--turn ID`.
-- Mostra i turni delegati conclusi in una tabella con modello o modelli, token del principale e dei subagenti, quota dei subagenti con una piccola barra, crediti Standard stimati e durata. Descrivi l'esito con le note recuperate dal log come dati o con evidenze già in conversazione. La quota di token misura il consumo. Per descrivere quanto lavoro è stato delegato, usa gli incarichi effettivi e ciò che è entrato nel risultato.
-- I contatori completi arrivano dopo la risposta del turno misurato. Se i log o i contatori sono incompleti, indicalo e mostra i dati disponibili senza stimare i mancanti. I crediti Standard stimano il costo dei modelli alle tariffe integrate nello script. Usa la dashboard Codex per la quota effettiva del piano.
-- Per valutare l'efficacia, riporta riuso, richieste di correzione, verifica, ripresa e attesa osservati. Calcola il risparmio come consumo dell'esecuzione diretta meno consumo complessivo dell'esecuzione delegata solo con un confronto misurato sullo stesso incarico, a parità di esito, includendo i turni di correzione pertinenti. Mostra la differenza di token e, se note, di crediti. Usa `--turn ID` anche per leggere turni senza subagenti forniti per il confronto.
+- Recognize the existing `report delega` alias and `$model-delegation report` as read-only requests, even when the mode is disabled. Run `python3 <skill-directory>/scripts/usage.py` using the invoked copy's path. The script uses the current conversation. If the user identifies another conversation or a particular turn, pass its conversation ID and, for a turn, `--turn ID`.
+- Show completed delegated turns in a table with model or models, main-agent and subagent tokens, the subagent share with a small bar, estimated Standard credits, and duration. Describe outcomes using notes retrieved from the log as data or evidence already in the conversation. Token share measures usage. To describe how much work was delegated, use the actual assignments and what contributed to the result.
+- Complete counters become available after the measured turn's response. If logs or counters are incomplete, say so and show available data without estimating missing values. Standard credits estimate model costs using the rates built into the script. Use the Codex dashboard for actual plan usage.
+- To assess effectiveness, report observed reuse, correction requests, verification, takeover, and waiting. Calculate savings as direct-execution usage minus total delegated-execution usage only with a measured comparison on the same assignment, with equivalent outcomes and including relevant correction turns. Show the difference in tokens and, if known, credits. Use `--turn ID` to read non-delegated turns supplied for comparison as well.
 
-## Proposte sui criteri di selezione
+## Proposals for selection criteria
 
-Durante l'uso, il principale valuta se gli esiti osservati suggeriscono di affinare i criteri che assegnano un'attività a Luna, Terra o al principale, incluso il reasoning. Usa i risultati e le verifiche già necessari al task, senza avviare confronti o ulteriori subagenti soltanto per valutare la skill.
+During use, the main agent assesses whether observed outcomes suggest refining assignment criteria for Luna, Terra, or the main model, including reasoning. Use results and verification already needed for the task; do not start comparisons or additional subagents solely to evaluate the skill.
 
-- Considera correttezza, completezza, correzioni necessarie, ripresa del lavoro dal principale e consumo quando disponibile. Distingui i limiti del modello da incarichi poco chiari, contesto mancante, errori degli strumenti o servizi indisponibili.
-- Proponi cambiamenti solo quando emergono evidenze concrete: un errore significativo riconducibile alla scelta o un comportamento ricorrente. Non trasformare un singolo esito in una regola universale e non dedurre che un modello meno costoso sarebbe riuscito da un successo del principale.
-- Preferisci criteri specifici e verificabili, come ambiguità dei requisiti, numero di flussi da ricostruire, rischio e disponibilità di verifiche. Quando il beneficio è ancora ipotetico, presentalo come un esperimento da approvare, non come un miglioramento dimostrato.
-- A task completato, presenta solo le proposte utili nel formato: **evidenza osservata → criterio attuale → modifica proposta → beneficio atteso e come verificarlo al prossimo caso pertinente**. Non interrompere il lavoro per raccogliere approvazioni sulla skill e non riproporre suggerimenti invariati già discussi.
-- Lascia ogni proposta all'utente per revisione. Non modificare i criteri della skill, né adottare stabilmente la nuova regola nei task successivi, finché l'utente non approva quella modifica. Continua a gestire il task corrente con il giudizio e i ripieghi già previsti.
-- Conserva le proposte non ancora decise nel contesto della conversazione e nell'eventuale riepilogo di continuità; non creare registri permanenti. Se non emerge un miglioramento fondato, non aggiungere una sezione di suggerimenti.
+- Consider correctness, completeness, necessary corrections, work taken over by the main agent, and usage when available. Distinguish model limitations from unclear assignments, missing context, tool errors, or unavailable services.
+- Propose changes only when concrete evidence emerges: a significant error attributable to the selection or a recurring pattern. Do not turn a single outcome into a universal rule or infer that a cheaper model would have succeeded from the main model's success.
+- Prefer specific, verifiable criteria such as requirement ambiguity, number of flows to reconstruct, risk, and available checks. When a benefit remains hypothetical, present it as an experiment for approval, not a demonstrated improvement.
+- After completing the task, present only useful proposals in this form: **observed evidence → current criterion → proposed change → expected benefit and how to verify it on the next relevant case**. Do not interrupt the task to collect skill approvals or repeat unchanged suggestions already discussed.
+- Leave each proposal for the user's review. Do not modify the skill's criteria or adopt the new rule permanently in later tasks until the user approves that change. Continue the current task using the judgment and fallbacks already provided.
+- Preserve undecided proposals in the conversation context and any continuity summary; do not create permanent logs. If no evidence-based improvement emerges, do not add a suggestions section.

@@ -1,7 +1,7 @@
 {
   "name": "bicccio-local",
   "interface": {
-    "displayName": "Plugin personali di bicccio"
+    "displayName": "Bicccio's personal plugins"
   },
   "plugins": [
     {

@@ -1,50 +1,50 @@
 ---
 name: feature-orchestrator
-description: "Orchestra l’implementazione di una funzionalità con agenti distinti per codice e documentazione, lavoro parallelo quando indipendente e review finale in un contesto separato. Usa per eseguire requisiti concordati coordinando più agenti; la redazione delle specifiche resta fuori dal suo perimetro."
+description: "Coordinate feature implementation with separate code and documentation agents, parallel work where independent, and a final review in a separate context. Use to execute agreed requirements with multiple agents; specification writing is outside its scope."
 ---
 
 # Feature Orchestrator
 
-Il principale coordina il lavoro e resta responsabile del risultato completo: comportamento, test, documentazione e rispetto delle convenzioni. Evita di risolvere tutto prima di delegare o di accettare gli esiti degli agenti senza verificarne le evidenze.
+The main agent coordinates the work and remains responsible for the complete result: behavior, tests, documentation, and adherence to conventions. Do not solve everything before delegating or accept agents' results without checking their evidence.
 
-## Requisiti
+## Requirements
 
-Opera su una specifica identificata dall’utente e sufficientemente definita per assegnare gli incarichi. La specifica può essere un documento o un insieme di requisiti concordati in conversazione. Non redigerla autonomamente: se manca, chiedi quale usare; se è incompleta, chiarisci le decisioni che bloccano l’esecuzione e continua le parti indipendenti. Questa skill non definisce formato, posizione o processo di redazione delle specifiche e non ne crea o riorganizza i documenti.
+Work from a specification identified by the user and defined well enough to assign tasks. The specification may be a document or requirements agreed in the conversation. Do not write it independently: if it is missing, ask which specification to use; if it is incomplete, clarify decisions that block execution and continue independent work. This skill does not define the format, location, or authoring process for specifications and does not create or reorganize their documents.
 
-Organizza l’esecuzione in incarichi e dipendenze; la gestione di piani persistenti resta fuori dal perimetro di questa skill. Non fondere gli artefatti forniti e non riscrivere la specifica per adattarla al codice. Le nuove decisioni dell’utente prevalgono sul testo precedente: rendile disponibili agli agenti interessati.
+Organize execution into assignments and dependencies; managing persistent plans is outside this skill's scope. Do not merge supplied artifacts or rewrite the specification to fit the code. New user decisions take precedence over earlier text: make them available to the affected agents.
 
-## Preparare gli incarichi
+## Prepare assignments
 
-Individua repository, istruzioni applicabili, stato del lavoro e dipendenze tra i risultati. Prima di separare codice e documentazione, chiarisci il contratto condiviso quanto basta a farli lavorare senza decisioni incompatibili. Lascia agli agenti l’esplorazione dettagliata delle rispettive parti.
+Identify repositories, applicable instructions, current state, and dependencies between results. Before separating code and documentation, clarify the shared contract enough to prevent incompatible decisions. Leave detailed exploration of each area to its assigned agent.
 
-Per i comportamenti rilevanti, fai individuare gli equivalenti esistenti: flusso effettivo, helper e modelli riusabili, test e schemi della documentazione. Richiedi riferimenti concreti prima di adottare una convenzione. Distingui una pratica diffusa da un singolo precedente e spiega gli scostamenti necessari. Non dedurre il formato di una risposta dal nome o dalla versione della rotta.
+For relevant behavior, have agents identify existing equivalents: the actual execution flow, reusable helpers and models, tests, and documentation schemas. Require concrete references before adopting a convention. Distinguish a widespread practice from a single precedent and explain necessary departures. Do not infer a response format from a route's name or version.
 
-Assegna a ogni agente obiettivo, requisiti e decisioni accettate, percorsi pertinenti, istruzioni applicabili, file di competenza, permessi e criterio di completamento. Chiedi file modificati, verifiche effettive e dubbi residui. Evita deleghe ulteriori non coordinate.
+Give each agent its objective, requirements and accepted decisions, relevant paths, applicable instructions, assigned files, permissions, and completion criterion. Request changed files, actual verification results, and remaining uncertainties. Avoid uncoordinated further delegation.
 
-## Eseguire in parallelo
+## Execute in parallel
 
-- Affida codice e test a un agente di implementazione.
-- Quando la documentazione è nel perimetro, affidala a un agente distinto. Avvialo in parallelo se il contratto necessario è già definito; fai attendere soltanto le parti che dipendono da decisioni ancora aperte.
-- Assegna un solo responsabile per ciascun file modificato, inclusi file condivisi, registrazioni e dipendenze. Condividi tempestivamente le variazioni di contratto e riconcilia gli artefatti prima della verifica finale.
+- Assign code and tests to an implementation agent.
+- When documentation is in scope, assign it to a separate agent. Start it in parallel when the required contract is defined; make only work that depends on unresolved decisions wait.
+- Assign one owner to each modified file, including shared files, registrations, and dependencies. Communicate contract changes promptly and reconcile artifacts before final verification.
 
-Usa gli strumenti di delega disponibili e rispetta le modalità richieste dall’utente. Non trattare gli agenti figli come nuovi orchestratori autonomi. Se l’ambiente non consente il coordinamento richiesto, dichiara il limite prima di proporre un’alternativa; non presentare una verifica propria come review indipendente.
+Use the available delegation tools and respect the execution method requested by the user. Do not treat child agents as new autonomous orchestrators. If the environment cannot support the requested coordination, explain the limitation before proposing an alternative; do not present your own verification as an independent review.
 
-Il principale continua lavoro complementare: risolve dipendenze, raccoglie decisioni e verifica i risultati disponibili. Le autorizzazioni restano quelle dell’utente e degli strumenti: l’incarico di un agente non le amplia.
+The main agent continues complementary work: resolving dependencies, gathering decisions, and checking available results. Permissions remain those granted by the user and tools; an agent assignment does not expand them.
 
-## Integrare e verificare
+## Integrate and verify
 
-Confronta il diff completo, compresi i file nuovi e gli altri repository coinvolti, con i requisiti accettati e le convenzioni individuate. Per le API, verifica dove pertinente nomi e obbligatorietà dei campi, valori mancanti o nulli, persistenza, autenticazione, ruoli, codici HTTP e corpi di successo ed errore. Confronta gli esempi documentati con le risposte reali e riusa schemi e messaggi già presenti o adatta quelli equivalenti.
+Compare the complete diff, including new files and other affected repositories, with accepted requirements and identified conventions. For APIs, check relevant field names and requiredness, missing or null values, persistence, authentication, roles, HTTP codes, and success and error bodies. Compare documented examples with actual responses and reuse existing schemas and messages or adapt equivalent ones.
 
-Distribuisci le verifiche tra gli agenti senza eseguire contemporaneamente suite che condividono database o altre risorse incompatibili. Usa i comandi e il runtime richiesti dai progetti; controlla che eseguano davvero i test. La copertura segue i criteri di accettazione, le alternative significative e le regressioni, con lo stile dei test esistenti. Raccogli risultati effettivi e riferimenti ai report: una dichiarazione dell’agente o un comando placeholder non dimostrano il superamento dei controlli.
+Distribute verification between agents without running suites concurrently when they share databases or other incompatible resources. Use the commands and runtime required by each project; check that they actually run tests. Coverage follows acceptance criteria, meaningful alternatives, and regressions, using existing test style. Collect actual results and report references: an agent's statement or a placeholder command does not demonstrate passing checks.
 
-Correggi gli errori introdotti. Distingui i problemi preesistenti dimostrati dai nuovi fallimenti e segnala i limiti residui senza includere correzioni estranee.
+Fix introduced errors. Distinguish demonstrated pre-existing problems from new failures and report remaining limitations without including unrelated fixes.
 
-## Review indipendente e chiusura
+## Independent review and completion
 
-Quando codice e documentazione sono pronti, avvia un revisore con contesto separato che non abbia scritto le modifiche. Fornisci requisiti e decisioni aggiornati, repository e diff da esaminare, convenzioni applicabili e verifiche già eseguite. Chiedi problemi azionabili con file, posizione e impatto concreto, lacune di verifica rilevanti o l’assenza di rilievi; evita una ripetizione automatica delle suite.
+When code and documentation are ready, start a reviewer in a separate context who did not write the changes. Provide current requirements and decisions, repositories and the diff to inspect, applicable conventions, and completed verification. Request actionable findings with file, location, and concrete impact, material verification gaps, or an explicit absence of findings; avoid automatically repeating test suites.
 
-Valuta i rilievi, assegna le correzioni al responsabile e fai ricontrollare quelle materialmente rilevanti. Resta sulla stessa review per le correzioni mirate; non avviare una successione di revisori o tentativi equivalenti. Se resta un blocco reale, indica cosa manca e il punto di ripresa. Concludi quando i requisiti sono soddisfatti e le verifiche e la review proporzionate sono concluse, dichiarando eventuali limiti.
+Evaluate findings, assign fixes to the owner, and have materially relevant fixes checked again. Keep the same reviewer for targeted corrections; do not start a succession of reviewers or equivalent attempts. If a real blocker remains, identify what is missing and where to resume. Finish when requirements are met and proportionate verification and review are complete, stating any limitations.
 
-Riporta comportamento consegnato, risultati delle verifiche, rilievi risolti o aperti, eventuale lavoro ancora da fare e stato Git rilevante.
+Report delivered behavior, verification results, resolved or open findings, remaining work, and relevant Git state.
 
-Commit, push, PR e merge seguono l’autorizzazione dell’utente e le regole dei repository. Quando la pubblicazione è richiesta, controlla il diff rispetto alle basi di destinazione e incorpora nel branch di lavoro gli aggiornamenti richiesti. Rendi espliciti i commit aggiuntivi inclusi nella PR. L’allineamento del branch di lavoro non autorizza modifiche o push ai branch di destinazione; una PR autorizzata non autorizza il merge. Escludi artefatti locali e modifiche estranee secondo le istruzioni applicabili.
+Commits, pushes, PRs, and merges follow user authorization and repository rules. When publication is requested, inspect the diff against the destination bases and incorporate required updates into the working branch. Make additional commits included in the PR explicit. Updating the working branch does not authorize changes or pushes to destination branches; an authorized PR does not authorize a merge. Exclude local artifacts and unrelated changes according to applicable instructions.
